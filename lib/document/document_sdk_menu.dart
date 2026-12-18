@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide AspectRatio;
+import 'package:material_ui/material_ui.dart' hide AspectRatio;
 import 'package:scanbot_sdk/scanbot_sdk.dart';
 import 'package:scanbot_sdk_example_flutter/ui/preview/image_preview.dart';
 

@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
-import 'package:flutter/material.dart' as material;
+import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' as material;
 import 'package:scanbot_sdk/scanbot_sdk.dart';
 
 import '../utility/utils.dart';
