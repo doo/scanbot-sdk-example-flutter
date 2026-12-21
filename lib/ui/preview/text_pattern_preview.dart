@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_ui/material_ui.dart' as material;
 import 'package:scanbot_sdk/scanbot_sdk.dart';
 
 import '../../utility/utils.dart';
@@ -51,7 +50,7 @@ class TextPatternScannerUiResultPreview extends StatelessWidget {
         context: context,
       ),
       body: ListView(
-        padding: const material.EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         children: children,
       ),
     );

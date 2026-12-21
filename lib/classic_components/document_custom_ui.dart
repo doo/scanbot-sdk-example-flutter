@@ -1,7 +1,5 @@
 import 'dart:async';
 
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart' as legacy;
 import 'package:material_ui/material_ui.dart';
 import 'package:logging/logging.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -182,8 +180,8 @@ class _DocumentScannerWidgetState extends State<DocumentScannerWidget> {
             alignment: Alignment.bottomCenter,
             child: Padding(
               padding: const EdgeInsets.all(24.0),
-              child: legacy.Material(
-                type: legacy.MaterialType.transparency,
+              child: Material(
+                type: MaterialType.transparency,
                 child: ShutterButtonView(
                   onPressed: () {
                     controller.snapDocument();

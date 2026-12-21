@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_ui/material_ui.dart' as material;
 
 import '../../utility/utils.dart';
 import '../operations_page_widget.dart';
@@ -33,7 +32,7 @@ class DocumentPreviewPreviewState extends State<DocumentPreview> {
         children: <Widget>[
           Expanded(
             child: Container(
-              padding: const material.EdgeInsets.all(8.0),
+              padding: const EdgeInsets.all(8.0),
               child: GridView.builder(
                 scrollDirection: Axis.vertical,
                 gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
