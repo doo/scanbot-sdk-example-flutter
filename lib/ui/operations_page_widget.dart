@@ -1,7 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
-import 'package:flutter/material.dart' as material;
+import 'package:material_ui/material_ui.dart';
 import 'package:scanbot_sdk/scanbot_sdk.dart';
 
 import '../utility/utils.dart';
@@ -44,7 +43,7 @@ class _PageOperationsState extends State<PageOperations> {
             children: <Widget>[
               Expanded(
                 child: Container(
-                  padding: const material.EdgeInsets.symmetric(vertical: 8.0),
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
                   child: Center(child: pageView),
                 ),
               ),
@@ -62,7 +61,7 @@ class _PageOperationsState extends State<PageOperations> {
       ),
       bottomNavigationBar: BottomAppBar(
         color: scanbotRedColor,
-        padding: const material.EdgeInsets.all(8.0),
+        padding: const EdgeInsets.all(8.0),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: <Widget>[
@@ -115,7 +114,7 @@ class _PageOperationsState extends State<PageOperations> {
       context: context,
       builder: (BuildContext bc) {
         return ListView(
-          padding: const material.EdgeInsets.all(10.0),
+          padding: const EdgeInsets.all(10.0),
           children: <Widget>[
             FilterButton(
               text: 'Color Document Filter',
