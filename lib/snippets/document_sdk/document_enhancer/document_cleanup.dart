@@ -12,9 +12,6 @@ Future<void> startDocumentCleanup(String documentUuid, String pageUuid) async {
   // The maximum number of undo/redo operations that can be performed. Make it smaller to save up memory.
   configuration.cleanup.engineConfiguration.maxUndoRedoStackSize = 4;
 
-  // Downscales the stroke area to this value in pixels (width x height) to speed up the cleanup process. The smaller the value the faster but the quality will be lower too.
-  configuration.cleanup.engineConfiguration.maxCleanupResolution = 1200000;
-
   // Customize the top bar.
   configuration.cleanup.topBarBackButton.text = 'Cancel';
   configuration.cleanup.topBarConfirmButton.text = 'Done';

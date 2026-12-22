@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:scanbot_sdk_example_flutter/classic_components/check_custom_ui.dart';
 import 'package:scanbot_sdk_example_flutter/classic_components/document_custom_ui.dart';
+import 'package:scanbot_sdk_example_flutter/classic_components/mrz_custom_ui.dart';
 
 import 'ui/menu_item_widget.dart';
 import 'utility/utils.dart';
@@ -110,13 +112,37 @@ class _MainPageWidgetState extends State<MainPageWidget> {
             },
           ),
           MenuItemWidget(
-            title: 'Custom UI',
+            title: 'Document Custom UI',
             startIcon: Icons.edit,
             endIcon: Icons.arrow_forward,
             onTap: () {
               Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (context) => const DocumentScannerWidget(),
+                ),
+              );
+            },
+          ),
+          MenuItemWidget(
+            title: 'MRZ Custom UI',
+            startIcon: Icons.edit,
+            endIcon: Icons.arrow_forward,
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const MrzScannerScreen(),
+                ),
+              );
+            },
+          ),
+          MenuItemWidget(
+            title: 'Check Custom UI',
+            startIcon: Icons.edit,
+            endIcon: Icons.arrow_forward,
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const CheckScannerScreen(),
                 ),
               );
             },

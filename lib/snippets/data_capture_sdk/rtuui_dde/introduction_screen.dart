@@ -22,8 +22,8 @@ Future<void> startScanning() async {
   configuration.introScreen.image =
       DocumentDataExtractorIntroImage.documentDataIntroDefaultImage();
 
-  // Configure the color of the handler on top.
-  configuration.introScreen.handlerColor = ScanbotColor("#EFEFEF");
+  // Configure the color of the handle on top.
+  configuration.introScreen.handleColor = ScanbotColor("#EFEFEF");
 
   // Configure the color of the divider.
   configuration.introScreen.dividerColor = ScanbotColor("#EFEFEF");
