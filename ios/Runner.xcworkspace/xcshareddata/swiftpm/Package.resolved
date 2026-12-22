@@ -1,12 +1,30 @@
 {
   "pins" : [
     {
+      "identity" : "scanbot-sdk-ios-spm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/doo/scanbot-sdk-ios-spm",
+      "state" : {
+        "revision" : "84f83077e1d396cc81079274ef00f4c30e7850e9",
+        "version" : "11.0.0-RC10"
+      }
+    },
+    {
+      "identity" : "scanbot-sdk-native-component-wrapper-spm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/doo/scanbot-sdk-native-component-wrapper-spm",
+      "state" : {
+        "revision" : "bdda9b2f5ba10b1b2339f4d221b1745cf8552342",
+        "version" : "11.0.0"
+      }
+    },
+    {
       "identity" : "scanbot-sdk-native-wrapper-spm",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/doo/scanbot-sdk-native-wrapper-spm.git",
+      "location" : "https://github.com/doo/scanbot-sdk-native-wrapper-spm",
       "state" : {
-        "revision" : "d33376fdbaeb5ddd7f8b7ea62462752623632299",
-        "version" : "10.0.13"
+        "revision" : "dec9c47500cd5d3ce48f14990a766abddddcdd5f",
+        "version" : "11.0.0"
       }
     }
   ],
