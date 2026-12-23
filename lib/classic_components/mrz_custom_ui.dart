@@ -35,7 +35,6 @@ class _MrzScannerScreenState extends State<MrzScannerScreen> {
   }
 
   Future<void> _checkPermission() async {
-    // Note: Update iOS Podfile according to the `permission_handler` official installation guide! https://pub.dev/packages/permission_handler
     final result = await Permission.camera.request();
     if (mounted) setState(() => permissionGranted = result.isGranted);
   }
@@ -59,16 +58,16 @@ class _MrzScannerScreenState extends State<MrzScannerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: scanbotAppBar('Scan MRZ', showBackButton: true, context: context),
+      appBar: scanbotAppBar(
+        'Scan MRZ',
+        showBackButton: true,
+        context: context,
+        actions: _buildAppBarActions(),
+      ),
       body: SafeArea(
         child: Container(
           color: Colors.black,
-          child: Stack(
-            children: [
-              _buildScanner(),
-              if (permissionGranted && licenseError == null) _buildControls(),
-            ],
-          ),
+          child: Stack(children: [_buildScanner()]),
         ),
       ),
     );
@@ -76,7 +75,11 @@ class _MrzScannerScreenState extends State<MrzScannerScreen> {
 
   Widget _buildScanner() {
     if (licenseError != null) return _message(licenseError!.message);
-    if (!permissionGranted) return _message('Permissions not granted');
+    if (!permissionGranted) {
+      return _message(
+        'Camera permission not granted. Please allow camera access in the app settings to scan MRZ.',
+      );
+    }
 
     return MrzScannerWidget(
       controller: controller,
@@ -100,26 +103,26 @@ class _MrzScannerScreenState extends State<MrzScannerScreen> {
     );
   }
 
-  Widget _buildControls() {
-    return Align(
-      alignment: Alignment.bottomCenter,
-      child: Padding(
-        padding: const EdgeInsets.only(bottom: 24),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            ElevatedButton(
-              onPressed: () => setState(() => finderVisible = !finderVisible),
-              child: const Text('Toggle Finder'),
-            ),
-            ElevatedButton(
-              onPressed: () => setState(() => flashEnabled = !flashEnabled),
-              child: const Text('Toggle Flash'),
-            ),
-          ],
+  List<Widget> _buildAppBarActions() {
+    if (!permissionGranted || licenseError != null) return const [];
+    return [
+      IconButton(
+        tooltip: 'Toggle finder',
+        onPressed: () => setState(() => finderVisible = !finderVisible),
+        icon: Icon(
+          finderVisible ? Icons.center_focus_strong : Icons.center_focus_weak,
+          color: Colors.white,
         ),
       ),
-    );
+      IconButton(
+        tooltip: 'Toggle flash',
+        onPressed: () => setState(() => flashEnabled = !flashEnabled),
+        icon: Icon(
+          flashEnabled ? Icons.flash_on : Icons.flash_off,
+          color: Colors.white,
+        ),
+      ),
+    ];
   }
 
   Widget _message(String text) {

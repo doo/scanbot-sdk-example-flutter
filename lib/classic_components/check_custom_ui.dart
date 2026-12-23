@@ -18,7 +18,9 @@ class CheckScannerScreen extends StatefulWidget {
 class _CheckScannerScreenState extends State<CheckScannerScreen> {
   final controller = CheckScannerWidgetController();
   final scannerConfiguration = CheckScannerConfiguration(
-    acceptedCheckStandards: [CheckStandard.USA, CheckStandard.FRA],
+    // All check standards are accepted. To restrict scanning to specific ones,
+    // pass a subset instead, e.g. [CheckStandard.USA, CheckStandard.FRA].
+    acceptedCheckStandards: CheckStandard.values,
     documentDetectionMode: CheckDocumentDetectionMode.DETECT_AND_CROP_DOCUMENT,
   );
 
@@ -36,7 +38,6 @@ class _CheckScannerScreenState extends State<CheckScannerScreen> {
   }
 
   Future<void> _checkPermission() async {
-    // Note: Update iOS Podfile according to the `permission_handler` official installation guide! https://pub.dev/packages/permission_handler
     final result = await Permission.camera.request();
     if (mounted) setState(() => permissionGranted = result.isGranted);
   }
@@ -45,7 +46,8 @@ class _CheckScannerScreenState extends State<CheckScannerScreen> {
     final succeeded =
         result.status == CheckMagneticInkStripScanningStatus.SUCCESS ||
         result.status ==
-            CheckMagneticInkStripScanningStatus.SUCCESS_BUT_LOW_CONFIDENCE_RESULT;
+            CheckMagneticInkStripScanningStatus
+                .SUCCESS_BUT_LOW_CONFIDENCE_RESULT;
     if (!succeeded || handlingResult) return;
     handlingResult = true;
     setState(() => scanningEnabled = false);
@@ -64,16 +66,16 @@ class _CheckScannerScreenState extends State<CheckScannerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: scanbotAppBar('Scan Check', showBackButton: true, context: context),
+      appBar: scanbotAppBar(
+        'Scan Check',
+        showBackButton: true,
+        context: context,
+        actions: _buildAppBarActions(),
+      ),
       body: SafeArea(
         child: Container(
           color: Colors.black,
-          child: Stack(
-            children: [
-              _buildScanner(),
-              if (permissionGranted && licenseError == null) _buildControls(),
-            ],
-          ),
+          child: Stack(children: [_buildScanner()]),
         ),
       ),
     );
@@ -81,7 +83,11 @@ class _CheckScannerScreenState extends State<CheckScannerScreen> {
 
   Widget _buildScanner() {
     if (licenseError != null) return _message(licenseError!.message);
-    if (!permissionGranted) return _message('Permissions not granted');
+    if (!permissionGranted) {
+      return _message(
+        'Camera permission not granted. Please allow camera access in the app settings to scan checks.',
+      );
+    }
 
     return CheckScannerWidget(
       controller: controller,
@@ -105,26 +111,26 @@ class _CheckScannerScreenState extends State<CheckScannerScreen> {
     );
   }
 
-  Widget _buildControls() {
-    return Align(
-      alignment: Alignment.bottomCenter,
-      child: Padding(
-        padding: const EdgeInsets.only(bottom: 24),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            ElevatedButton(
-              onPressed: () => setState(() => finderVisible = !finderVisible),
-              child: const Text('Toggle Finder'),
-            ),
-            ElevatedButton(
-              onPressed: () => setState(() => flashEnabled = !flashEnabled),
-              child: const Text('Toggle Flash'),
-            ),
-          ],
+  List<Widget> _buildAppBarActions() {
+    if (!permissionGranted || licenseError != null) return const [];
+    return [
+      IconButton(
+        tooltip: 'Toggle finder',
+        onPressed: () => setState(() => finderVisible = !finderVisible),
+        icon: Icon(
+          finderVisible ? Icons.center_focus_strong : Icons.center_focus_weak,
+          color: Colors.white,
         ),
       ),
-    );
+      IconButton(
+        tooltip: 'Toggle flash',
+        onPressed: () => setState(() => flashEnabled = !flashEnabled),
+        icon: Icon(
+          flashEnabled ? Icons.flash_on : Icons.flash_off,
+          color: Colors.white,
+        ),
+      ),
+    ];
   }
 
   Widget _message(String text) {
