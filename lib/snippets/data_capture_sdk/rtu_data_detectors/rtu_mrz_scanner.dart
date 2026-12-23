@@ -35,7 +35,7 @@ class RtuMrzScannerFeature extends StatelessWidget {
 
     // Modify the action bar
     config.actionBar.flipCameraButton.visible = false;
-    config.actionBar.flashButton.activeForegroundColor = ScanbotColor(
+    config.actionBar.torchButton.activeForegroundColor = ScanbotColor(
       '#C8193C',
     );
 

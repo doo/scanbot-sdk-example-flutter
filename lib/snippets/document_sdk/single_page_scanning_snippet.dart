@@ -10,7 +10,6 @@ DocumentScanningFlow singlePageScanningFlow() {
   configuration.screens.review.enabled = false;
   // Enable/Disable Auto Snapping behavior
   configuration.screens.camera.cameraConfiguration.autoSnappingEnabled = true;
-
   /**
    * Configure the animation
    * You can choose between genie animation or checkmark animation

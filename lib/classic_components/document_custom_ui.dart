@@ -1,7 +1,8 @@
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart' as legacy;
 import 'package:permission_handler/permission_handler.dart';
 import 'package:scanbot_sdk/scanbot_sdk.dart';
 
@@ -34,7 +35,6 @@ class _DocumentScannerWidgetState extends State<DocumentScannerWidget> {
 
   /// Checks camera permission and updates the state accordingly.
   void checkPermission() async {
-    // Note: Update iOS Podfile according to the `permission_handler` official installation guide! https://pub.dev/packages/permission_handler
     final permissionResult = await [Permission.camera].request();
     if (mounted) {
       setState(() {
@@ -130,7 +130,9 @@ class _DocumentScannerWidgetState extends State<DocumentScannerWidget> {
     }
 
     if (!permissionGranted) {
-      return _buildErrorMessage('Permissions not granted');
+      return _buildErrorMessage(
+        'Camera permission not granted. Please allow camera access in the app settings to scan documents.',
+      );
     }
 
     return Stack(
@@ -180,8 +182,8 @@ class _DocumentScannerWidgetState extends State<DocumentScannerWidget> {
             alignment: Alignment.bottomCenter,
             child: Padding(
               padding: const EdgeInsets.all(24.0),
-              child: Material(
-                type: MaterialType.transparency,
+              child: legacy.Material(
+                type: legacy.MaterialType.transparency,
                 child: ShutterButtonView(
                   onPressed: () {
                     controller.snapDocument();

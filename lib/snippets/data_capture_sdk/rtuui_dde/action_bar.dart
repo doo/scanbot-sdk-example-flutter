@@ -5,10 +5,10 @@ Future<void> startScanning() async {
   var configuration = DocumentDataExtractorScreenConfiguration();
   /** Retrieve the instance of the action bar from the configuration object. */
   var actionBar = configuration.actionBar;
-  /** Configure the flash button */
-  actionBar.flashButton.visible = true;
-  actionBar.flashButton.backgroundColor = ScanbotColor('#C8193C');
-  actionBar.flashButton.foregroundColor = ScanbotColor('#FFFFFF');
+  /** Configure the torch button */
+  actionBar.torchButton.visible = true;
+  actionBar.torchButton.backgroundColor = ScanbotColor('#C8193C');
+  actionBar.torchButton.foregroundColor = ScanbotColor('#FFFFFF');
   /** Configure the zoom button */
   actionBar.zoomButton.visible = true;
   actionBar.zoomButton.backgroundColor = ScanbotColor('#C8193C');
