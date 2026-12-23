@@ -43,6 +43,7 @@ class _CheckScannerScreenState extends State<CheckScannerScreen> {
   }
 
   Future<void> _onResult(CheckScanningResult result) async {
+    if (!mounted) return;
     final succeeded =
         result.status == CheckMagneticInkStripScanningStatus.SUCCESS ||
         result.status ==
@@ -102,6 +103,7 @@ class _CheckScannerScreenState extends State<CheckScannerScreen> {
       ),
       onCheckScannerResult: _onResult,
       onError: (error) {
+        if (!mounted) return;
         if (error is InvalidLicenseException) {
           setState(() => licenseError = error);
         } else {

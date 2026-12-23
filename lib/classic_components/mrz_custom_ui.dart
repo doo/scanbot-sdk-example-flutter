@@ -40,6 +40,7 @@ class _MrzScannerScreenState extends State<MrzScannerScreen> {
   }
 
   Future<void> _onResult(MrzScannerResult result) async {
+    if (!mounted) return;
     if (!result.success || handlingResult) return;
     handlingResult = true;
     setState(() => scanningEnabled = false);
@@ -94,6 +95,7 @@ class _MrzScannerScreenState extends State<MrzScannerScreen> {
       ),
       onMRZScannerResult: _onResult,
       onError: (error) {
+        if (!mounted) return;
         if (error is InvalidLicenseException) {
           setState(() => licenseError = error);
         } else {
